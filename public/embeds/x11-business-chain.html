@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KK集团X11业务链路深度分析</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        body { font-family: 'Noto Sans SC', sans-serif; background-color: #f8fafc; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 1rem; }
+        .gradient-text { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .process-node { transition: all 0.3s ease; }
+        .process-node:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="mb-12 text-center">
+            <h1 class="text-4xl font-bold gradient-text mb-4">KK集团 X11 业务链路分析报告</h1>
+            <p class="text-gray-500">深度解析“美学+科技”驱动的全球潮玩集合生态</p>
+        </header>
+
+        <!-- Business Logic Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="glass-card p-6 text-center process-node border-t-4 border-blue-500">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-lightbulb text-blue-600"></i>
+                </div>
+                <h3 class="font-bold mb-2">IP & 设计</h3>
+                <p class="text-xs text-gray-500">全球授权 + 自有孵化<br>全品类矩阵覆盖</p>
+            </div>
+            <div class="glass-card p-6 text-center process-node border-t-4 border-purple-500">
+                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-microchip text-purple-600"></i>
+                </div>
+                <h3 class="font-bold mb-2">数据选品</h3>
+                <p class="text-xs text-gray-500">科技监测热度<br>末位淘汰机制</p>
+            </div>
+            <div class="glass-card p-6 text-center process-node border-t-4 border-orange-500">
+                <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-truck-loading text-orange-600"></i>
+                </div>
+                <h3 class="font-bold mb-2">供应链</h3>
+                <p class="text-xs text-gray-500">零中台费直供<br>全球高效周转</p>
+            </div>
+            <div class="glass-card p-6 text-center process-node border-t-4 border-green-500">
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-store text-green-600"></i>
+                </div>
+                <h3 class="font-bold mb-2">零售空间</h3>
+                <p class="text-xs text-gray-500">沉浸式打卡地标<br>去导购化购物</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left: Revenue Structure -->
+            <div class="lg:col-span-2 space-y-8">
+                <div class="glass-card p-6">
+                    <h2 class="text-xl font-bold mb-6 flex items-center">
+                        <i class="fas fa-chart-line mr-2 text-blue-500"></i> X11 核心业务链路节点
+                    </h2>
+                    <div id="link-chart" style="width: 100%; height: 400px;"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6">
+                        <h3 class="font-bold mb-4 text-blue-600">上游：IP 合作模式</h3>
+                        <ul class="space-y-3 text-sm text-gray-600">
+                            <li class="flex items-start"><i class="fas fa-check-circle mt-1 mr-2 text-green-500"></i> <strong>头部授权：</strong>万代、高达、迪士尼等长期稳定供货。</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle mt-1 mr-2 text-green-500"></i> <strong>原创孵化：</strong>自研 IP 提升毛利，如 X-BOY 等。</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle mt-1 mr-2 text-green-500"></i> <strong>设计师平台：</strong>为独立工作室提供渠道流量。</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card p-6">
+                        <h3 class="font-bold mb-4 text-purple-600">下游：渠道运营特色</h3>
+                        <ul class="space-y-3 text-sm text-gray-600">
+                            <li class="flex items-start"><i class="fas fa-check-circle mt-1 mr-2 text-green-500"></i> <strong>旗舰大店：</strong>通过极具视觉冲击力的空间设计引流。</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle mt-1 mr-2 text-green-500"></i> <strong>全品类集合：</strong>满足从盲盒到高端雕像的全人群需求。</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle mt-1 mr-2 text-green-500"></i> <strong>私域沉淀：</strong>通过限量预售、展会进行用户留存。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Differentiation -->
+            <div class="space-y-8">
+                <div class="glass-card p-6 bg-slate-900 text-white">
+                    <h2 class="text-xl font-bold mb-4">X11 vs 泡泡玛特</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="text-gray-400 text-xs mb-1 uppercase tracking-wider">核心竞争力</p>
+                            <p class="text-sm font-medium">X11: 平台集合能力 + 空间体验</p>
+                            <p class="text-sm font-medium">泡泡玛特: 强 IP 原创 + 盲盒心智</p>
+                        </div>
+                        <div class="h-px bg-gray-700 w-full"></div>
+                        <div>
+                            <p class="text-gray-400 text-xs mb-1 uppercase tracking-wider">产品广度</p>
+                            <div class="flex items-center space-x-2 mt-2">
+                                <span class="px-2 py-1 bg-blue-500/20 text-blue-300 text-[10px] rounded">手办</span>
+                                <span class="px-2 py-1 bg-blue-500/20 text-blue-300 text-[10px] rounded">高达</span>
+                                <span class="px-2 py-1 bg-blue-500/20 text-blue-300 text-[10px] rounded">雕像</span>
+                                <span class="px-2 py-1 bg-blue-500/20 text-blue-300 text-[10px] rounded">BJD</span>
+                            </div>
+                        </div>
+                        <div class="h-px bg-gray-700 w-full"></div>
+                        <div>
+                            <p class="text-gray-400 text-xs mb-1 uppercase tracking-wider">供应链逻辑</p>
+                            <p class="text-sm">X11 采用买断制和零中台费，供应链反应极快，SKU 更新频率高。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6">
+                    <h3 class="font-bold mb-4">业务关键指标</h3>
+                    <div id="data-radar" style="width: 100%; height: 250px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-400 text-sm">
+            数据来源：KK集团招股书及公开市场调研资料 | © 2026 X11 业务研究报告
+        </footer>
+    </div>
+
+    <script>
+        window.onload = function() {
+            // Link Chart
+            var linkChart = echarts.init(document.getElementById('link-chart'));
+            var linkOption = {
+                tooltip: { trigger: 'item', triggerOn: 'mousemove' },
+                series: [{
+                    type: 'sankey',
+                    layout: 'none',
+                    emphasis: { focus: 'adjacency' },
+                    data: [
+                        {name: '全球IP授权'}, {name: '原创IP孵化'}, {name: '第三方设计师'},
+                        {name: 'X11数据中心'}, {name: '供应链中心'},
+                        {name: '旗舰店(线下)'}, {name: '电商(线上)'},
+                        {name: 'Z世代消费者'}
+                    ],
+                    links: [
+                        {source: '全球IP授权', target: 'X11数据中心', value: 50},
+                        {source: '原创IP孵化', target: 'X11数据中心', value: 30},
+                        {source: '第三方设计师', target: 'X11数据中心', value: 20},
+                        {source: 'X11数据中心', target: '供应链中心', value: 100},
+                        {source: '供应链中心', target: '旗舰店(线下)', value: 70},
+                        {source: '供应链中心', target: '电商(线上)', value: 30},
+                        {source: '旗舰店(线下)', target: 'Z世代消费者', value: 70},
+                        {source: '电商(线上)', target: 'Z世代消费者', value: 30}
+                    ],
+                    lineStyle: { color: 'gradient', curveness: 0.5 }
+                }]
+            };
+            linkChart.setOption(linkOption);
+
+            // Radar Chart
+            var radarChart = echarts.init(document.getElementById('data-radar'));
+            var radarOption = {
+                radar: {
+                    indicator: [
+                        { name: 'SKU丰富度', max: 100 },
+                        { name: '空间美学', max: 100 },
+                        { name: '供应链效率', max: 100 },
+                        { name: '自有IP强度', max: 100 },
+                        { name: '用户覆盖', max: 100 }
+                    ],
+                    shape: 'circle',
+                    splitNumber: 4,
+                    axisName: { color: '#64748b' },
+                    splitLine: { lineStyle: { color: '#e2e8f0' } },
+                    splitArea: { show: false }
+                },
+                series: [{
+                    type: 'radar',
+                    data: [{
+                        value: [95, 98, 90, 65, 85],
+                        name: 'X11 业务能力',
+                        areaStyle: { color: 'rgba(59, 130, 246, 0.5)' },
+                        lineStyle: { color: '#3b82f6' },
+                        itemStyle: { color: '#3b82f6' }
+                    }]
+                }]
+            };
+            radarChart.setOption(radarOption);
+
+            window.addEventListener('resize', function() {
+                linkChart.resize();
+                radarChart.resize();
+            });
+        };
+    </script>
+</body>
+</html>
+

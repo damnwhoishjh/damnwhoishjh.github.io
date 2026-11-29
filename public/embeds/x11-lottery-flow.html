@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>玩具抽选活动流程图</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  background: #f7f8fa;
+  padding: 36px 40px 56px;
+  min-width: 960px;
+  color: #222;
+}
+
+/* ══ 页眉 ══ */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.page-title-box {
+  background: #2563eb;
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+.page-meta {
+  font-size: 11px;
+  color: #999;
+  line-height: 1.8;
+}
+
+/* ══ 泳道表格 ══ */
+.swimlane-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,.08);
+}
+
+/* 列头（阶段） */
+.col-head {
+  text-align: center;
+  padding: 14px 10px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+  vertical-align: middle;
+  border-right: 2px solid rgba(255,255,255,.25);
+}
+.col-head:last-child { border-right: none; }
+.col-head .phase-sub {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  opacity: .85;
+  margin-top: 3px;
+  letter-spacing: 0;
+}
+
+/* 阶段配色 */
+.head-pre  { background: #2563eb; }
+.head-mid  { background: #ea7c1a; }
+.head-post { background: #16a34a; }
+.head-dept { background: #4b5563; }
+
+/* 行头（部门） */
+.row-head {
+  width: 72px;
+  min-width: 72px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  padding: 12px 6px;
+  letter-spacing: 1.5px;
+  writing-mode: vertical-rl;
+  border-bottom: 2px solid rgba(255,255,255,.2);
+}
+.row-head:last-child { border-bottom: none; }
+.dept-shang { background: #2563eb; }
+.dept-pinxuan { background: #ea7c1a; }
+.dept-yunying { background: #16a34a; }
+
+/* 单元格 */
+.cell {
+  padding: 14px 14px;
+  vertical-align: top;
+  border-right: 1.5px solid #e5e7eb;
+  border-bottom: 1.5px solid #e5e7eb;
+}
+.cell:last-child { border-right: none; }
+tr:last-child .cell { border-bottom: none; }
+
+/* 单元格背景 */
+.cell-pre-shang   { background: #eff6ff; }
+.cell-pre-pinxuan { background: #fff7ed; }
+.cell-pre-yunying { background: #f0fdf4; }
+.cell-mid-shang   { background: #eff6ff; }
+.cell-mid-pinxuan { background: #fff7ed; }
+.cell-mid-yunying { background: #f0fdf4; }
+.cell-post-shang  { background: #eff6ff; }
+.cell-post-pinxuan{ background: #fff7ed; }
+.cell-post-yunying{ background: #f0fdf4; }
+.cell-empty       { background: #f9fafb; }
+
+/* ══ 任务卡片 ══ */
+.task-card {
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.07);
+}
+.task-card:last-child { margin-bottom: 0; }
+
+.task-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+.task-head .icon { font-size: 13px; flex-shrink: 0; }
+
+/* 任务卡颜色 */
+.tc-blue   .task-head { background: #2563eb; }
+.tc-orange .task-head { background: #ea7c1a; }
+.tc-green  .task-head { background: #16a34a; }
+.tc-teal   .task-head { background: #0891b2; }
+.tc-purple .task-head { background: #7c3aed; }
+.tc-red    .task-head { background: #dc2626; }
+.tc-gray   .task-head { background: #6b7280; }
+
+.tc-blue   { border: 1.5px solid #93c5fd; }
+.tc-orange { border: 1.5px solid #fdba74; }
+.tc-green  { border: 1.5px solid #86efac; }
+.tc-teal   { border: 1.5px solid #67e8f9; }
+.tc-purple { border: 1.5px solid #c4b5fd; }
+.tc-red    { border: 1.5px solid #fca5a5; }
+.tc-gray   { border: 1.5px solid #d1d5db; }
+
+.task-body {
+  background: #fff;
+  padding: 8px 11px;
+}
+
+/* 子任务列表 */
+.sub-list {
+  list-style: none;
+  padding: 0; margin: 0;
+  font-size: 11px;
+  color: #374151;
+  line-height: 1.75;
+}
+.sub-list li { padding-left: 13px; position: relative; }
+.sub-list li::before { content: "›"; position: absolute; left: 1px; color: #9ca3af; }
+.sub-list li.indent { padding-left: 24px; color: #6b7280; font-size: 10.5px; }
+.sub-list li.indent::before { left: 12px; content: "·"; }
+
+/* 平台分组 */
+.platform-group {
+  margin-top: 4px;
+}
+.platform-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #374151;
+  background: #f3f4f6;
+  border-radius: 3px;
+  padding: 1px 6px;
+  display: inline-block;
+  margin-bottom: 2px;
+}
+
+/* 对接人标签 */
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f0fdf4;
+  border: 1.5px solid #4ade80;
+  border-radius: 20px;
+  padding: 2px 9px 2px 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #166534;
+  margin-top: 6px;
+}
+.contact::before { content: "👤"; font-size: 11px; }
+
+/* 决策块 */
+.decision {
+  background: #fffbeb;
+  border: 1.5px dashed #fbbf24;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 11px;
+}
+.decision-q {
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+.branch { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 11px; }
+.dot-yes { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; flex-shrink: 0; }
+.dot-no  { width: 8px; height: 8px; border-radius: 50%; background: #dc2626; flex-shrink: 0; }
+
+/* 空单元格提示 */
+.empty-hint {
+  color: #d1d5db;
+  font-size: 11px;
+  text-align: center;
+  padding: 10px 0;
+  letter-spacing: 1px;
+}
+
+/* 图例 */
+.legend {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  font-size: 11px;
+  color: #555;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot  { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+/* 页脚 */
+.footer {
+  margin-top: 20px;
+  font-size: 10px;
+  color: #bbb;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<!-- 页眉 -->
+<div class="page-header">
+  <div class="page-title-box">🎯 玩具抽选活动 · 全流程分工图</div>
+  <div class="page-meta">
+    X11 品牌中心 · 品宣/新媒体运营<br>
+    版本 v2.0 &nbsp;·&nbsp; 2026-08-25 &nbsp;·&nbsp; 基于手绘原图 Map1.pdf 校正，修正 7 处错误
+  </div>
+</div>
+
+<!-- 泳道表格 -->
+<table class="swimlane-table">
+  <colgroup>
+    <col style="width:72px">
+    <col style="width:22%">
+    <col style="width:46%">
+    <col style="width:22%">
+  </colgroup>
+
+  <!-- 列头 -->
+  <thead>
+    <tr>
+      <th class="col-head head-dept" style="border-radius:12px 0 0 0;">部门 / 阶段</th>
+      <th class="col-head head-pre">
+        前期
+        <span class="phase-sub">本轮抽选前 1–2 周</span>
+      </th>
+      <th class="col-head head-mid">
+        中期
+        <span class="phase-sub">抽选当周 ～ 开奖</span>
+      </th>
+      <th class="col-head head-post" style="border-radius:0 12px 0 0;">
+        后期
+        <span class="phase-sub">开奖 ～ 核销结束</span>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <!-- ══ 商品部 ══ -->
+    <tr>
+      <td class="row-head dept-shang">商&nbsp;品</td>
+
+      <!-- 前期·商品 -->
+      <td class="cell cell-pre-shang">
+
+        <!-- 提需 -->
+        <div class="task-card tc-blue">
+          <div class="task-head"><span class="icon">📋</span>提需（提前 1–2 周）</div>
+          <div class="task-body">
+            <div style="font-size:10.5px;font-weight:700;color:#1d4ed8;margin-bottom:4px;">提供信息</div>
+            <ul class="sub-list">
+              <li>抽选事件、轮次</li>
+              <li>商品编码</li>
+              <li>商品条码</li>
+              <li>商品名称</li>
+              <li>零售价</li>
+              <li>活动日期</li>
+              <li class="indent">抽选日期</li>
+              <li class="indent">核销日期</li>
+              <li>门店详情</li>
+              <li class="indent">参与抽选的门店数</li>
+              <li class="indent">每家门店的奖品数</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 禁售 -->
+        <div class="task-card tc-red">
+          <div class="task-head"><span class="icon">🚫</span>禁售</div>
+          <div class="task-body">
+            <ul class="sub-list">
+              <li>活动期间对应商品禁止常规销售</li>
+            </ul>
+          </div>
+        </div>
+
+      </td>
+
+      <!-- 中期·商品（无任务） -->
+      <td class="cell cell-empty">
+        <div class="empty-hint">—</div>
+      </td>
+
+      <!-- 后期·商品 -->
+      <td class="cell cell-post-shang">
+        <div class="task-card tc-blue">
+          <div class="task-head"><span class="icon">📊</span>评估</div>
+          <div class="task-body">
+            <div class="decision">
+              <div class="decision-q">是否进行该品下一轮抽选？</div>
+              <div class="branch"><span class="dot-yes"></span><span><strong>是</strong> → 下一轮抽选</span></div>
+              <div class="branch"><span class="dot-no"></span><span><strong>否</strong> → 常规陈列、限购销售</span></div>
+            </div>
+          </div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- ══ 品宣部 ══ -->
+    <tr>
+      <td class="row-head dept-pinxuan">品&nbsp;宣</td>
+
+      <!-- 前期·品宣（无任务） -->
+      <td class="cell cell-empty">
+        <div class="empty-hint">—</div>
+      </td>
+
+      <!-- 中期·品宣 -->
+      <td class="cell cell-mid-pinxuan">
+
+        <!-- 设计 -->
+        <div class="task-card tc-orange">
+          <div class="task-head"><span class="icon">🎨</span>设计</div>
+          <div class="task-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <!-- 设计单 -->
+              <div>
+                <div style="font-size:10.5px;font-weight:700;color:#9a3412;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid #fed7aa;">设计单</div>
+                <ul class="sub-list">
+                  <li>向设计提出需求单</li>
+                </ul>
+              </div>
+              <!-- 图素 -->
+              <div>
+                <div style="font-size:10.5px;font-weight:700;color:#9a3412;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid #fed7aa;">图素</div>
+                <ul class="sub-list">
+                  <li>活动长图</li>
+                  <li>抽选页顶部图</li>
+                  <li>小程序分享图</li>
+                  <li>兑换详情页</li>
+                  <li>抽选商品图（奖品图）</li>
+                  <li>中奖图</li>
+                  <li>小红书宣发图</li>
+                  <li>小程序 Banner 图</li>
+                </ul>
+                <div class="contact">对接：毅谦</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 活动设置 -->
+        <div class="task-card tc-teal">
+          <div class="task-head"><span class="icon">⚙️</span>活动设置</div>
+          <div class="task-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <!-- 活动后台 -->
+              <div>
+                <div style="font-size:10.5px;font-weight:700;color:#155e75;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid #a5f3fc;">活动后台</div>
+                <ul class="sub-list">
+                  <li>抽奖活动设置</li>
+                  <li>到店兑换设置</li>
+                  <li>专题页设置</li>
+                </ul>
+              </div>
+              <!-- 宣发 -->
+              <div>
+                <div style="font-size:10.5px;font-weight:700;color:#155e75;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid #a5f3fc;">宣发</div>
+                <div class="platform-group">
+                  <span class="platform-label">微信</span>
+                  <ul class="sub-list">
+                    <li>公众号：自动回复关键词</li>
+                    <li>小程序：Banner 上画</li>
+                    <li>社群/朋友圈：转发抽奖链接</li>
+                    <li>公众号客服话术</li>
+                  </ul>
+                </div>
+                <div class="platform-group" style="margin-top:6px;">
+                  <span class="platform-label">小红书</span>
+                  <ul class="sub-list">
+                    <li>宣发（一般只宣发首轮）</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 指引 -->
+        <div class="task-card tc-purple">
+          <div class="task-head"><span class="icon">📧</span>指引</div>
+          <div class="task-body">
+            <div style="font-size:10.5px;font-weight:700;color:#4c1d95;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid #ddd6fe;">邮件</div>
+            <ul class="sub-list">
+              <li>门店指引 PPT</li>
+              <li>参与抽选门店清单</li>
+            </ul>
+            <div class="contact">对接：禄伟</div>
+          </div>
+        </div>
+
+      </td>
+
+      <!-- 后期·品宣 -->
+      <td class="cell cell-post-pinxuan">
+        <div class="task-card tc-orange">
+          <div class="task-head"><span class="icon">📈</span>统计</div>
+          <div class="task-body">
+            <ul class="sub-list">
+              <li>活动总参与人数</li>
+              <li>各门店参与人数</li>
+              <li>核销情况</li>
+            </ul>
+          </div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- ══ 运营部 ══ -->
+    <tr>
+      <td class="row-head dept-yunying" style="border-radius:0 0 0 12px;">运&nbsp;营</td>
+
+      <!-- 前期·运营（无任务） -->
+      <td class="cell cell-empty">
+        <div class="empty-hint">—</div>
+      </td>
+
+      <!-- 中期·运营（无任务） -->
+      <td class="cell cell-empty">
+        <div class="empty-hint">—</div>
+      </td>
+
+      <!-- 后期·运营 -->
+      <td class="cell cell-post-yunying" style="border-radius:0 0 12px 0;">
+        <div class="task-card tc-green">
+          <div class="task-head"><span class="icon">📦</span>库存</div>
+          <div class="task-body">
+            <ul class="sub-list">
+              <li>门店现有的库存</li>
+            </ul>
+          </div>
+        </div>
+      </td>
+    </tr>
+
+  </tbody>
+</table>
+
+<!-- 图例 -->
+<div class="legend">
+  <span style="font-weight:700;color:#555;font-size:11px;">图例：</span>
+  <div class="legend-item"><div class="legend-dot" style="background:#2563eb;"></div>商品部任务</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#ea7c1a;"></div>品宣部任务</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#16a34a;"></div>运营部任务</div>
+  <div class="legend-item">
+    <span style="background:#f0fdf4;border:1.5px solid #4ade80;border-radius:20px;padding:1px 8px;font-size:10px;font-weight:700;color:#166534;">👤 对接人</span>
+    <span>对接责任人</span>
+  </div>
+  <div class="legend-item">
+    <span style="background:#fffbeb;border:1.5px dashed #fbbf24;border-radius:4px;padding:1px 8px;font-size:10px;color:#92400e;">◆ 决策</span>
+    <span>需判断分支</span>
+  </div>
+  <div class="legend-item">
+    <span style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:4px;padding:1px 8px;font-size:10px;color:#9ca3af;">—</span>
+    <span>该阶段无任务</span>
+  </div>
+</div>
+
+<div class="footer">
+  X11品牌中心 · 品宣/新媒体运营 &nbsp;|&nbsp; 玩具抽选活动完整流程分工图 &nbsp;|&nbsp; v2.0 &nbsp;|&nbsp; 2026-08-25
+</div>
+
+</body>
+</html>
+
