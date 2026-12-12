@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人网站建站流程"
+  short_description: "从 Playground 与访谈到网站上线及域名验收"
+  default_prompt: "用 $personal-website-playbook 帮我从可互动预览开始规划个人网站。"
